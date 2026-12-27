@@ -1,0 +1,48 @@
+# Exception Email for Laravel Go
+
+> Server errors by email, without a full inbox. Go module `github.com/webmonks-technologies/laravel-exception-email-go`, MIT, by WebMonks Technologies (https://webmonks.in).
+
+Package name `exceptionemail`. Needs `go.laravel.com` v0.7 and Go 1.27. Adds a Report hook, so every server error that Laravel reports is emailed through the application's mailer. Client errors (4xx) are not.
+
+## Install
+
+1. `go get github.com/webmonks-technologies/laravel-exception-email-go`
+2. Add `exceptionemail.New()` to `laravel.Options.Packages` in `bootstrap/app.go`
+3. Set `EXCEPTION_EMAIL_TO` and run `laravel exceptionemail:test`
+
+There are no migrations.
+
+## Settings
+
+- `EXCEPTION_EMAIL_TO`, `EXCEPTION_EMAIL_CC`: comma-separated addresses
+- `EXCEPTION_EMAIL_FROM`, `EXCEPTION_EMAIL_MAILER`, `EXCEPTION_EMAIL_QUEUE`
+- `EXCEPTION_EMAIL_THROTTLE_MINUTES` (5), `EXCEPTION_EMAIL_REPORT_AFTER` (1), `EXCEPTION_EMAIL_REPORT_WITHIN_MINUTES` (60)
+- `EXCEPTION_EMAIL_IGNORE_ENVIRONMENTS`: comma-separated values of `APP_ENV`
+
+## Config
+
+`New(configure ...func(cfg *Config)) *Package`. The function runs after the environment is read, so it can change any field:
+
+- `To`, `CC []mail.Address`, `From mail.Address`, `Mailer`, `Queue string`
+- `Throttle`, `ReportWithin time.Duration`, `ReportAfter int`
+- `IgnoreEnvironments`, `IgnorePaths []string`
+- `Ignore`, `Critical func(ctx context.Context, err error) bool`
+- `Recipients func(ctx context.Context, err error) []mail.Address`
+- `Hidden []string`: starts as `DefaultHidden`. Append to it.
+
+Order of the checks: ignored environment, `Critical`, `IgnorePaths`, `Ignore`, `ReportAfter`, `Throttle`.
+
+## Rules to follow
+
+- Append to `cfg.Hidden`. Replacing it shows passwords and tokens in emails.
+- Use `errors.Is` and `errors.As` in the functions, because errors are usually wrapped.
+- During a request `ctx` is a `*web.Request`. In a job or command it is not, so check the type assertion.
+- Only panics have a stack trace. Wrap other errors with `%w` and say what failed.
+- To email an error that you handle yourself, call `laravel.Report(ctx, err)`.
+
+## Links
+
+- [README](https://github.com/webmonks-technologies/laravel-exception-email-go/blob/main/README.md): install, settings and examples
+- [API reference](https://pkg.go.dev/github.com/webmonks-technologies/laravel-exception-email-go)
+- [Changelog](https://github.com/webmonks-technologies/laravel-exception-email-go/blob/main/CHANGELOG.md)
+- [PHP version](https://github.com/damku999/excptionemail)
