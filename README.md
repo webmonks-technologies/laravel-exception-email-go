@@ -125,3 +125,5 @@ MIT. See [LICENSE.md](LICENSE.md).
 [WebMonks Technologies](https://webmonks.in) has built web apps, mobile apps and SaaS products since 2015, from Ahmedabad, India. Need help with a Laravel or Go project? [Get in touch](https://webmonks.in) or email [info@webmonks.in](mailto:info@webmonks.in).
 
 Our other Go packages: [India Toolkit for Go](https://github.com/webmonks-technologies/india-toolkit-go), [Document Numbers for Laravel Go](https://github.com/webmonks-technologies/laravel-document-numbers-go), [Encrypted API Logs for Laravel Go](https://github.com/webmonks-technologies/laravel-encrypted-api-logs-go). The PHP version of this package is [here](https://github.com/damku999/excptionemail).
+
+This package also exists for [Rust](https://github.com/webmonks-technologies/laravel-exception-email-rust).
